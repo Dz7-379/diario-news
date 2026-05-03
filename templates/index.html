@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario — Notícias e Futebol Ao Vivo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1 class="logo">Dia<span class="accent">rio</span></h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#inicio" onclick="switchTab('news')">Início</a></li>
+                <li><a href="#sports" onclick="switchTab('sports')">Futebol</a></li>
+                <li><a href="#brasil">Brasil</a></li>
+                <li><a href="#mundo">Mundo</a></li>
+            </ul>
+            <div class="navbar-search">Buscar...</div>
+        </nav>
+
+        <!-- Ticker -->
+        <div class="ticker">
+            <span>⚡ Reforma fiscal deve movimentar bilhões · </span>
+            <span>🏆 Champions: PSG enfrenta Bayern nas semis · </span>
+            <span>⚽ Real Madrid domina La Liga com 79% de favoritismo · </span>
+            <span>🌍 Tensões diplomáticas aumentam na Europa</span>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchTab('news')">📰 Notícias</button>
+            <button class="tab-btn" onclick="switchTab('sports')">⚽ Futebol Ao Vivo</button>
+            <button class="tab-btn" onclick="switchTab('stats')">📊 Estatísticas</button>
+        </div>
+
+        <!-- News Tab -->
+        <section id="news-tab" class="tab-content active">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-main">
+                    <div class="tag">Destaque</div>
+                    <h2 class="hero-title">Reforma fiscal deve movimentar bilhões na economia</h2>
+                    <div class="divider"></div>
+                    <p class="hero-text">Especialistas avaliam os impactos das novas medidas aprovadas pelo Congresso Nacional. Projeções apontam para crescimento acelerado.</p>
+                    <div class="hero-meta"><strong>João Silva</strong> · há 2 horas · 5 min</div>
+                </div>
+                <div class="hero-side">
+                    <article class="side-article">
+                        <div class="tag">Mundo</div>
+                        <h3>Tensões diplomáticas aumentam entre potências</h3>
+                        <p class="meta">há 1 hora</p>
+                    </article>
+                    <article class="side-article">
+                        <div class="tag">Esportes</div>
+                        <h3>Flamengo vence clássico e assume liderança</h3>
+                        <p class="meta">há 3 horas</p>
+                    </article>
+                    <article class="side-article">
+                        <div class="tag">Tecnologia</div>
+                        <h3>Startup brasileira capta R$ 400 mi</h3>
+                        <p class="meta">há 4 horas</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Articles Grid -->
+            <div class="section-header">
+                <h3>Mais Lidas</h3>
+                <div class="section-tabs">
+                    <button class="section-tab active">Todas</button>
+                    <button class="section-tab">Brasil</button>
+                    <button class="section-tab">Mundo</button>
+                    <button class="section-tab">Economia</button>
+                </div>
+            </div>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-img">🌎</div>
+                    <div class="tag">Mundo</div>
+                    <h4>Cúpula do G20 define metas climáticas</h4>
+                    <p class="meta">há 30 min</p>
+                </article>
+                <article class="article-card">
+                    <div class="article-img">📈</div>
+                    <div class="tag">Economia</div>
+                    <h4>Bolsa fecha em alta e dólar recua</h4>
+                    <p class="meta">há 1 hora</p>
+                </article>
+                <article class="article-card">
+                    <div class="article-img">🔬</div>
+                    <div class="tag">Ciência</div>
+                    <h4>Pesquisadores da USP descobrem nova espécie</h4>
+                    <p class="meta">há 2 horas</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sports Tab -->
+        <section id="sports-tab" class="tab-content">
+            <div class="sports-header">
+                <h2>Futebol Ao Vivo</h2>
+                <div class="live-indicator">● DADOS REAIS</div>
+            </div>
+
+            <div class="leagues-tabs">
+                <button class="league-tab active" onclick="filterLeague('champions_league')">⭐ Champions</button>
+                <button class="league-tab" onclick="filterLeague('premier_league')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</button>
+                <button class="league-tab" onclick="filterLeague('la_liga')">🇪🇸 La Liga</button>
+                <button class="league-tab" onclick="filterLeague('bundesliga')">🇩🇪 Bundesliga</button>
+            </div>
+
+            <div id="games-container" class="games-list">
+                <!-- Jogos carregarão aqui via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Stats Tab -->
+        <section id="stats-tab" class="tab-content">
+            <div class="stats-header">
+                <h2>Estatísticas dos Jogos</h2>
+                <p class="subtitle">Selecione um jogo para ver as estatísticas detalhadas</p>
+            </div>
+
+            <div id="stats-container" class="stats-container">
+                <!-- Estatísticas carregarão aqui -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para detalhes do jogo -->
+    <div id="game-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
